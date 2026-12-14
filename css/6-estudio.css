@@ -98,3 +98,6 @@ body .eyebrow, body .hero .eyebrow, body .page-hero .eyebrow, body .section-head
 .notice, .privacy-callout { border-radius: 0 !important; }
 .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
 .brand-small { color: var(--white) !important; opacity: .85; font-size: 12px !important; }
+#contact-form, .contact-form, form.contact-form, .form-card { border-radius: 0 !important; }
+.filter-row button { border-radius: 0 !important; }
+.privacy-callout { border-left-color: var(--blue) !important; }
