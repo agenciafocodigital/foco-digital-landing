@@ -86,3 +86,15 @@ body .eyebrow, body .hero .eyebrow, body .page-hero .eyebrow, body .section-head
   border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important;
   letter-spacing: .14em; text-transform: uppercase; font-size: 12px !important;
 }
+
+/* 9. Menos amarillo: solo la acción principal y el dato importante */
+.hero h1 em, .heading-accent { color: var(--white) !important; }
+.cta-alt a, .section .cta-alt a { color: var(--blue) !important; }
+.calc-field output { color: var(--white) !important; }
+.calc-field input[type="range"] { accent-color: var(--blue) !important; }
+.footer-actions a:first-child { background: transparent !important; color: inherit !important; }
+.footer-actions a:first-child strong, .footer-actions a:first-child span { color: inherit !important; }
+.pendiente { color: var(--white) !important; border: 1px dashed var(--muted); padding: 2px 6px; font-weight: 400; }
+.notice, .privacy-callout { border-radius: 0 !important; }
+.steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+.brand-small { color: var(--white) !important; opacity: .85; font-size: 12px !important; }

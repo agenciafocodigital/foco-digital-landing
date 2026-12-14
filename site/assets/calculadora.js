@@ -44,7 +44,7 @@
       </div>
       ${range('calc-horas', 'Horas a la semana contestando lo mismo o agendando a mano', 0, 40, 1, 5, ' h')}
       <div class="calc-result" aria-live="polite">
-        <p class="calc-label">Cada mes se te podrían ir</p>
+        <p class="calc-label" id="calc-label">Ejemplo con números de muestra. Pon los tuyos: cada mes se te podrían ir</p>
         <p class="calc-amount" id="calc-mes">$0</p>
         <p class="calc-hours" id="calc-horas-mes">0 horas</p>
         <p class="calc-detail" id="calc-cuenta"></p>
@@ -110,7 +110,7 @@
   }
 
   Object.values(inputs).forEach((el) => el.addEventListener('input', () => {
-    if (!iniciada) { iniciada = true; evento('calculadora_inicio'); }
+    if (!iniciada) { iniciada = true; evento('calculadora_inicio'); $('#calc-label').textContent = 'Con tus números, cada mes se te podrían ir'; }
     calcular();
   }));
   $('#calc-ver').addEventListener('click', () => {
