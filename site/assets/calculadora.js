@@ -58,7 +58,7 @@
         <p>En el diagnóstico personalizado sin costo revisamos tu caso y te decimos qué conviene resolver primero.</p>
         <a class="button yellow" id="calc-agendar" href="${AGENDA}">Agendar mi diagnóstico sin costo</a>
         <p class="calc-alt"><a id="calc-wa" href="https://wa.me/${WA}" rel="noopener noreferrer" target="_blank">O mándanos tu resultado por WhatsApp</a></p>
-        <p class="calc-note">No guardamos tus números. Solo nos llegan si tú decides mandarlos por WhatsApp.</p>
+        <p class="calc-note">Tu resultado solo nos llega si tú lo envías por WhatsApp. Lo usamos para responderte, conforme a nuestro <a href="/privacidad/">aviso de privacidad</a>.</p>
       </div>
     </div>`;
 
