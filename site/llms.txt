@@ -1,22 +1,25 @@
-# Agencia Foco Digital
+# Estudio Foco Digital
 
-> Agencia de marketing digital e IA en la Ciudad de México que atiende negocios de todo México. Ayuda a emprendedores, profesionistas independientes y pequeños negocios a que los encuentren en Google y en redes, y a que ningún mensaje de WhatsApp se quede sin respuesta.
+> Estudio de sitios web y automatización en la Ciudad de México que atiende negocios de todo México. Ayuda a negocios, emprendedores y profesionistas independientes a conseguir más clientes y a que ninguna oportunidad se pierda.
 
 ## Servicios
-- [Visibilidad: redes sociales y ficha de Google](https://agenciafocodigital.com/servicios/redes-sociales-google/): plan de 3 meses, 8 publicaciones al mes en Facebook e Instagram, ficha de Google y reporte mensual. $11,900 MXN más IVA.
-- [Web: páginas web para negocios](https://agenciafocodigital.com/servicios/sitios-web/): página de ventas $4,600, web de una página $5,700, sitio de hasta 5 páginas $7,200 MXN más IVA, con botones de WhatsApp.
-- [Asistentes de IA: asistente de WhatsApp con IA](https://agenciafocodigital.com/servicios/asistente-whatsapp-ia/): desde $5,800 MXN más IVA con el primer mes incluido y $1,000 MXN al mes.
-- [Diagnóstico gratuito](https://agenciafocodigital.com/diagnostico-gratuito/): autodiagnóstico de 3 minutos y plática de 30 minutos sin costo.
+- [Sitio web desde estrategia](https://estudiofocodigital.com/servicios/sitios-web/): estrategia y sitio que lleva a tus clientes a WhatsApp.
+- [Webs automatizadas](https://estudiofocodigital.com/servicios/webs-automatizadas/): sitio con atención o citas automáticas y calendario editorial de 3 meses.
+- [Automatizaciones](https://estudiofocodigital.com/servicios/automatizaciones/): atención a clientes y citas con recordatorio, con mensualidad.
+- [Calculadora](https://estudiofocodigital.com/#calculadora): cuánto pierdes al mes en dinero y horas.
+- [Diagnóstico personalizado sin costo](https://estudiofocodigital.com/diagnostico-gratuito/): 30 minutos para revisar cómo te llegan los clientes y qué conviene resolver primero.
 
 ## Guías
-- [Cómo hacer que encuentren tu negocio en Google cuando te recomiendan](https://agenciafocodigital.com/blog/te-recomiendan-pero-no-encuentran-tu-negocio/)
-- [Qué responder cuando te preguntan el precio por WhatsApp](https://agenciafocodigital.com/blog/preguntan-el-precio-y-no-vuelven/)
-- [Respuestas automáticas en WhatsApp: qué automatizar y qué no](https://agenciafocodigital.com/blog/responder-las-mismas-preguntas-todos-los-dias/)
-- [Organiza los mensajes de WhatsApp, Instagram y Facebook de tu negocio](https://agenciafocodigital.com/blog/consultas-dispersas-y-seguimiento-de-clientes/)
-- [Cuánto cuesta una página web para un negocio en México](https://agenciafocodigital.com/blog/cuanto-cuesta-pagina-web-negocio/)
-- [Por qué tu negocio necesita una ficha de Google](https://agenciafocodigital.com/blog/importancia-ficha-google-negocio/)
+- [Cómo hacer que encuentren tu negocio en Google cuando te recomiendan](https://estudiofocodigital.com/blog/te-recomiendan-pero-no-encuentran-tu-negocio/)
+- [Qué responder cuando te preguntan el precio por WhatsApp](https://estudiofocodigital.com/blog/preguntan-el-precio-y-no-vuelven/)
+- [Respuestas automáticas en WhatsApp: qué automatizar y qué no](https://estudiofocodigital.com/blog/responder-las-mismas-preguntas-todos-los-dias/)
+- [Organiza los mensajes de WhatsApp, Instagram y Facebook de tu negocio](https://estudiofocodigital.com/blog/consultas-dispersas-y-seguimiento-de-clientes/)
+- [Qué automatizar primero en tu negocio](https://estudiofocodigital.com/blog/que-automatizar-primero-en-tu-negocio/)
+- [Cómo elegir a quién contratar para tu página web o tu automatización](https://estudiofocodigital.com/blog/como-elegir-a-quien-contratar-pagina-web/)
+- [Cuánto cuesta una página web o una automatización en México](https://estudiofocodigital.com/blog/cuanto-cuesta-pagina-web-negocio/)
+- [Por qué tu negocio necesita una ficha de Google](https://estudiofocodigital.com/blog/importancia-ficha-google-negocio/)
 
 ## Contacto
 - WhatsApp: +52 56 1876 5291
 - Correo: foco.digital.contacto@gmail.com
-- [Sobre Foco Digital](https://agenciafocodigital.com/sobre-foco-digital/)
+- [Sobre el estudio](https://estudiofocodigital.com/sobre-foco-digital/)

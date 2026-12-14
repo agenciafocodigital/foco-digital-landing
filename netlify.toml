@@ -29,6 +29,17 @@
   to = "/privacidad/"
   status = 301
 
+# Páginas de la oferta anterior → oferta nueva (14/12/2026)
+[[redirects]]
+  from = "/servicios/redes-sociales-google/*"
+  to = "/servicios/sitios-web/"
+  status = 301
+
+[[redirects]]
+  from = "/servicios/asistente-whatsapp-ia/*"
+  to = "/servicios/automatizaciones/"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/404/index.html"
