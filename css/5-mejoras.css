@@ -1,0 +1,398 @@
+/* Mejoras al diseño actual · 22/11/2026
+   Se carga al final para ajustar sin reescribir site.css, redesign.css ni experience.css. */
+
+/* 1. Tipografía: Bricolage Grotesque en titulares, Poppins en el cuerpo */
+h1, h2, h3, .price, .calc-amount, .footer-actions strong, .demo-node strong {
+  font-family: "Bricolage Grotesque", Poppins, Arial, sans-serif;
+  font-optical-sizing: auto;
+}
+h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+h3 { font-weight: 700; letter-spacing: -0.02em; }
+.price { font-weight: 700; letter-spacing: -0.03em; }
+
+/* 2. Etiquetas en tipo oración, sin mayúsculas forzadas */
+.eyebrow, .number, .tag, .demo-kicker, .audit-eyebrow {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 3. Ritmo: menos aire vertical en celular para acortar la página */
+@media (max-width: 760px) {
+  .section { padding-block: 48px !important; }
+  .section-heading { margin-bottom: 32px !important; }
+  .cards { gap: 14px; }
+}
+
+/* 4. Firma de las guías */
+.byline { font-size: 14px; color: #46637a; margin-bottom: 28px; }
+.byline strong { color: var(--night); }
+.por-confirmar { background: #fff3c4; color: #5c4400; padding: 0 4px; border-radius: 3px; }
+.section .por-confirmar { color: #5c4400; }
+
+/* 5. Calculadora */
+.calc-split { align-items: start; }
+.calc-shell {
+  background: rgba(247, 249, 251, 0.035);
+  border: 1px solid rgba(36, 185, 242, 0.22);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  color: var(--white);
+}
+.calc-title { font-weight: 600; font-size: 18px; margin: 0 0 18px; color: var(--white) !important; }
+.calc-field { margin-bottom: 18px; }
+.calc-field label { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px; color: var(--white); }
+.calc-field output { font-weight: 600; color: var(--yellow); min-width: 3ch; text-align: right; }
+.calc-field input[type="range"] { width: 100%; accent-color: var(--yellow); height: 32px; }
+.calc-field input[type="number"], .calc-form input[type="tel"] {
+  width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px;
+  font: inherit; font-size: 17px; color: var(--white);
+  background: rgba(8, 31, 53, 0.6); border: 1px solid var(--line); border-radius: 8px;
+}
+.calc-result {
+  margin: 8px 0 22px; padding: 20px; border-radius: 14px;
+  background: var(--yellow); color: var(--night);
+}
+.calc-result p { margin: 0; color: var(--night) !important; }
+.calc-amount { font-size: clamp(2.4rem, 5vw, 3.4rem) !important; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 4px 0 8px !important; }
+.calc-detail { font-size: 14px; }
+.calc-note { font-size: 12px; margin-top: 8px !important; }
+.calc-form { display: flex; flex-direction: column; gap: 10px; }
+.calc-form > label:first-of-type { font-size: 15px; color: var(--white); }
+.calc-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.calc-consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--yellow); }
+.calc-consent a { color: var(--blue); }
+.calc-error { color: #ffb4a8 !important; font-size: 14px; margin: 0; min-height: 1em; }
+.calc-form .button { align-self: flex-start; }
+.calc-form .button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.calc-done p { color: var(--muted); }
+
+/* 6. Bloque de Frank en Nosotros */
+.frank-photo { margin: 0; }
+.por-confirmar-box {
+  aspect-ratio: 4 / 5; border: 1px dashed rgba(36, 185, 242, 0.4); border-radius: 20px;
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  color: var(--muted); background: rgba(247, 249, 251, 0.03);
+}
+.frank-role { color: var(--blue) !important; font-weight: 500; margin-top: -8px; }
+
+/* 7. Acciones en el pie de página */
+.footer-actions {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px;
+  background: rgba(36, 185, 242, 0.18); border: 1px solid rgba(36, 185, 242, 0.18);
+  border-radius: 16px; overflow: hidden; margin-bottom: 44px;
+}
+.footer-actions a {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px 24px;
+  background: var(--night); color: var(--white); text-decoration: none; min-height: 48px;
+}
+.footer-actions a:first-child { background: var(--yellow); color: var(--night); }
+.footer-actions span { font-size: 13px; opacity: 0.8; }
+.footer-actions strong { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.footer-actions a:hover strong { text-decoration: underline; }
+
+/* 8. (Barra de acciones fija eliminada el 24/11/2026 por decisión de Frank) */
+.footer-actions a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* 9. Imágenes con tamaño declarado: que conserven su proporción */
+img.visual-image { height: auto; }
+
+/* 10. Categorías de las guías en tipo oración */
+.blog-card .category { text-transform: none !important; letter-spacing: 0.01em !important; font-size: 13px; }
+
+/* 12. Ajustes tras la revisión */
+.byline { color: var(--muted) !important; }
+.byline strong { color: var(--white) !important; }
+.cards .price { font-size: 2.1rem; color: var(--yellow); margin: 10px 0 14px; }
+.cards .price small { font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+
+/* 13. Cabecera: dos accesos, uno por eje (visibilidad y respuesta) */
+.hero-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 30px 0 18px; border-top: 1px solid rgba(36,185,242,.22); border-bottom: 1px solid rgba(36,185,242,.22); max-width: 560px; }
+.hero-path { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 18px 0; text-decoration: none; color: var(--white); min-height: 48px; }
+.hero-path + .hero-path { padding-left: 20px; border-left: 1px solid rgba(36,185,242,.22); }
+.hero-path-q { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.hero-path-link { font-family: "Bricolage Grotesque", Poppins, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--yellow); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hero-path:hover .hero-path-link { color: #ffd65c; }
+.hero-path:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.hero-path-meta { font-size: 12px; color: var(--muted); }
+@media (max-width: 560px) {
+  .hero-paths { grid-template-columns: 1fr; }
+  .hero-path + .hero-path { padding-left: 0; border-left: 0; border-top: 1px solid rgba(36,185,242,.22); }
+}
+@media (min-width: 761px) {
+  .hero h1 { font-size: clamp(2.8rem, 4.6vw, 4.5rem) !important; max-width: 11.5em; }
+}
+
+/* 14. Barra superior: dos llamados, uno por eje */
+.site-header nav > .nav-calc {
+  background: transparent; color: var(--white); border: 1px solid rgba(36,185,242,.55);
+  min-height: 46px; padding: 12px 16px; box-shadow: none;
+}
+.site-header nav > .nav-calc:hover { border-color: var(--blue); color: var(--blue); }
+.site-header nav > .nav-calc + .nav-cta { margin-left: -6px; }
+.site-header nav > .button { white-space: nowrap; }
+@media (max-width: 1080px) {
+  .site-header nav > .nav-calc { margin-top: 10px; justify-content: center; }
+  .site-header nav > .nav-calc + .nav-cta { margin-left: 0; }
+}
+
+/* 15. Barra superior: un llamado por eje, con la pregunta que lo explica */
+.site-header nav > .nav-axis {
+  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 52px; padding: 7px 16px; line-height: 1.15; white-space: nowrap; box-shadow: none;
+}
+.site-header nav > .nav-axis .axis-q { font-size: 11px; font-weight: 500; opacity: .8; }
+.site-header nav > .nav-axis .axis-a { font-size: 14px; font-weight: 700; }
+.site-header nav > .nav-calc { background: transparent; color: var(--white); border: 1px solid rgba(36,185,242,.55); }
+.site-header nav > .nav-calc .axis-q { color: var(--blue); opacity: 1; }
+.site-header nav > .nav-calc:hover { border-color: var(--blue); }
+.site-header nav > .nav-axis + .nav-axis { margin-left: -8px; }
+.site-header nav > a.nav-axis::after { display: none; }
+
+/* En tableta y celular los dos llamados quedan visibles bajo la barra */
+.header-axes { display: none; }
+@media (max-width: 1080px) {
+  .site-header nav > .nav-axis { display: none; }
+  .header-axes {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px 16px 12px; background: var(--night); border-bottom: 1px solid var(--line);
+  }
+  .axis-chip {
+    display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 52px; padding: 7px 12px;
+    border-radius: 8px; text-decoration: none; color: var(--white); border: 1px solid rgba(36,185,242,.55); line-height: 1.15;
+  }
+  .axis-chip .axis-q { font-size: 11px; color: var(--blue); }
+  .axis-chip .axis-a { font-size: 14px; font-weight: 700; }
+  .axis-chip.axis-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--night); }
+  .axis-chip.axis-yellow .axis-q { color: var(--night); opacity: .75; }
+  .axis-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+}
+@media (max-width: 360px) { .axis-chip .axis-a { font-size: 13px; } }
+
+/* Áreas de toque más cómodas en los enlaces de las tarjetas */
+.card .text-link { padding-block: 10px; display: inline-block; }
+
+@media (max-width: 420px) { .axis-chip .axis-a { font-size: 13px; } .axis-chip { padding: 7px 10px; } }
+/* Fila de llamados alineada con el logo y el contenido en tableta */
+@media (max-width: 1080px) { .header-axes { padding-inline: clamp(20px, 3vw, 42px); } }
+@media (max-width: 760px) { .header-axes { padding-inline: 16px; } }
+
+/* §16 Escala mínima de tipografía: ningún texto de lectura por debajo de 13 px */
+body .eyebrow, body .section-heading .eyebrow, body .wrap > .eyebrow { font-size: 13px; letter-spacing: .02em; }
+body .hero .eyebrow { font-size: 15px; padding: 9px 16px; }
+body .page-hero .eyebrow { font-size: 14px; padding: 8px 15px; }
+body .breadcrumb, body .card .number, body .step .number, body .hero-path-meta { font-size: 13px; }
+body footer .footer-bottom { font-size: 13px; }
+body .axis-q { font-size: 12px; }
+body .audit-mode, body .audit-footnote, body .audit-steps li, body #audit-progress, body .audit-clear { font-size: 13px; }
+body .audit-eyebrow { font-size: 13px; letter-spacing: .02em; }
+body .tag, body .blog-card .category, body .form-help, body .review-note, body .hero .micro { font-size: 13px; }
+@media (max-width: 760px) {
+  body .hero .eyebrow { font-size: 14px; padding: 8px 13px; }
+  body .page-hero .eyebrow { font-size: 13px; }
+}
+@media (max-width: 560px) { body .audit-steps li { font-size: 12.5px; } }
+@media (max-width: 420px) { body .axis-chip .axis-q { font-size: 12px; } }
+
+/* Ajustes de la escala mínima con mayor especificidad */
+body .site-header nav > .nav-axis .axis-q { font-size: 12px; }
+body .page-hero .breadcrumb, body .hero .breadcrumb, body .breadcrumb.fd-reveal { font-size: 13px; }
+
+/* §17 Titular de la portada más ancho: la columna de texto gana espacio y el titular ocupa todo su ancho */
+@media (min-width: 1081px) {
+  body .hero .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, .82fr); gap: clamp(36px, 4vw, 64px); }
+}
+body .hero h1 { max-width: none; text-wrap: balance; }
+body .hero h1 em { display: block; }
+
+/* §18 Flujo del asistente: aire entre el dato y su explicación */
+body .automation-demo .demo-node small { display: block; margin-top: 10px; line-height: 1.6; font-size: 13px; }
+
+/* §19 Etapa 1 de la auditoría */
+.cta-band .cta-alt { margin: 14px 0 0; font-size: 15px; color: rgba(247,249,251,.82); }
+.cta-band .cta-alt a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+.diag-steps { margin-top: 18px; font-size: 15px; line-height: 1.65; color: rgba(247,249,251,.82); }
+.section.white .diag-steps { color: inherit; opacity: .85; }
+.start-list { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+.start-list li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(36,185,242,.22); font-size: 16px; line-height: 1.5; }
+.start-list li a { color: var(--blue, #24B9F2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.page-hero .hero-cta { margin-top: 22px; }
+.cta-alt a { display: inline-block; padding-block: 10px; }
+article .cta-alt { margin: 12px 0 0; font-size: 15px; }
+
+/* §20 Foto de Frank en Nosotros */
+.frank-photo .frank-img { width: 100%; max-width: 440px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; display: block; margin-inline: auto; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.frank-home .frank-img { max-width: 360px; }
+.frank-home .split { align-items: center; }
+
+/* §21 Imagen de portada (mujer tejiendo): encuadre que deja ver el celular y degradado más suave */
+.hero-image .visual-image{object-position:82% 72%}
+.hero-image::after{background:linear-gradient(180deg,transparent 70%,rgba(8,31,53,.14))}
+
+/* §22 Animaciones de servicios: celular + pasos + ficha (estilo aprobado el 24/11/2026) */
+.fd-anim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:34px}
+.fd-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fd-steps li{border:1px solid rgba(247,249,251,.14);border-radius:18px;padding:16px 18px;opacity:.5;transition:opacity .4s,border-color .4s,background .4s}
+.fd-steps li.on{opacity:1;border-color:var(--blue);background:rgba(36,185,242,.08)}
+.fd-steps b{display:block;font-family:"Bricolage Grotesque",Poppins,sans-serif;font-size:21px;color:var(--white)}
+.fd-steps span{color:var(--muted);font-size:15px;line-height:1.5}
+.fd-phone{justify-self:center;width:min(100%,310px);aspect-ratio:9/18;background:#030d17;border-radius:40px;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 2px #22384f}
+.fd-screen{position:relative;height:100%;border-radius:30px;background:#0b1d2c;overflow:hidden;display:flex;flex-direction:column;color:var(--white)}
+.fd-top{display:flex;align-items:center;gap:10px;padding:15px 15px 11px;background:#10283d;border-bottom:1px solid rgba(247,249,251,.1)}
+.fd-ava{flex:none;width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--night);display:grid;place-items:center;font-weight:600;font-size:13px}
+.fd-top strong{display:block;font-size:14px;line-height:1.2}.fd-top small{color:var(--muted);font-size:12px}
+.fd-chat{flex:1;padding:12px 11px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end;overflow:hidden}
+.fd-msg{max-width:86%;padding:8px 11px 6px;border-radius:15px;font-size:13.5px;line-height:1.4;display:none}
+.fd-msg.in{display:block;animation:fd-pop .35s ease-out}
+.fd-msg time{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:1px}
+.fd-cli{align-self:flex-start;background:#1a3550;border-bottom-left-radius:4px}
+.fd-bot{align-self:flex-end;background:#0f5a4a;border-bottom-right-radius:4px}
+.fd-typing{align-self:flex-end;background:#0f5a4a;border-radius:15px;padding:11px 13px;gap:4px;display:none}
+.fd-typing.in{display:flex}
+.fd-typing i{width:6px;height:6px;border-radius:50%;background:#cfe;animation:fd-dot 1s infinite}
+.fd-typing i:nth-child(2){animation-delay:.15s}.fd-typing i:nth-child(3){animation-delay:.3s}
+@keyframes fd-dot{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes fd-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fd-side{display:grid;gap:16px}
+.fd-card{background:rgba(247,249,251,.04);border:1px solid rgba(247,249,251,.14);border-radius:22px;padding:20px}
+.fd-card h3{font-size:20px;margin:0 0 10px;color:var(--white)}
+.fd-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(247,249,251,.12);font-size:15px;color:var(--muted)}
+.fd-row b{font-weight:500;color:var(--white);text-align:right;opacity:0;transition:opacity .4s}
+.fd-row b.in{opacity:1}
+.fd-done{display:flex;gap:12px;align-items:center;background:var(--yellow);color:var(--night);border-radius:18px;padding:14px 16px;font-weight:600;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.fd-done.in{opacity:1;transform:none}
+.fd-done svg{flex:none}
+.fd-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.fd-foot .small-text{margin:0}
+.fd-pause{font:600 15px Poppins,sans-serif;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid rgba(247,249,251,.25);background:transparent;color:var(--white);cursor:pointer}
+.fd-pause:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* Pantallas que cambian (página web → WhatsApp; búsqueda → ficha) */
+.fd-pane{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.fd-pane.in{opacity:1;visibility:visible}
+.fd-web{background:#f6f1ea;color:#2b2420}
+.fd-web-bar{font-size:11px;color:#6b625b;background:#e9e1d6;margin:12px 12px 0;border-radius:10px;padding:7px 11px}
+.fd-web-hero{margin:12px;border-radius:16px;padding:18px 16px;background:linear-gradient(160deg,#5f7a62,#3f5743);color:#fff}
+.fd-web-hero strong{display:block;font-family:"Bricolage Grotesque",Poppins,sans-serif;font-size:21px;line-height:1.1}
+.fd-web-hero span{display:block;font-size:12.5px;margin-top:6px;opacity:.9}
+.fd-web-list{margin:2px 12px;display:grid;gap:7px}
+.fd-web-list div{background:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;display:flex;justify-content:space-between;opacity:.25;transition:opacity .4s}
+.fd-web-list div.in{opacity:1}
+.fd-web-btn{margin:auto 12px 16px;border-radius:14px;background:#1f9d55;color:#fff;font-weight:600;font-size:14px;text-align:center;padding:13px;transition:transform .2s,box-shadow .2s}
+.fd-web-btn.in{transform:scale(.95);box-shadow:0 0 0 6px rgba(31,157,85,.3)}
+.fd-g{background:#fff;color:#202124}
+.fd-g-search{margin:14px 12px 10px;border:1px solid #dadce0;border-radius:24px;padding:10px 14px;font-size:13.5px;display:flex;gap:8px;align-items:center}
+.fd-g-search span{overflow:hidden;white-space:nowrap;border-right:2px solid #1a73e8;width:0;max-width:max-content}
+.fd-g-search span.in{animation:fd-type 1.4s steps(26,end) forwards}
+@keyframes fd-type{to{width:100%}}
+.fd-g-card{margin:0 12px;border:1px solid #e3e5e8;border-radius:16px;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.fd-g-card.in{opacity:1;transform:none}
+.fd-g-photos{display:grid;grid-template-columns:2fr 1fr;gap:3px;height:96px}
+.fd-g-photos i{background:linear-gradient(150deg,#7f9a7f,#4d6a52)}.fd-g-photos i+i{background:linear-gradient(150deg,#c9a77c,#9a7652)}
+.fd-g-body{padding:11px 13px}
+.fd-g-body strong{font-size:16px}
+.fd-g-body p{margin:3px 0 0;font-size:12.5px;color:#5f6368;line-height:1.4}
+.fd-g-stars{color:#f4b400;letter-spacing:1px}
+.fd-g-open{color:#188038}
+.fd-g-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 13px 13px}
+.fd-g-actions span{border:1px solid #dadce0;border-radius:18px;text-align:center;font-size:12px;padding:7px 2px;color:#1a73e8;transition:background .25s,color .25s}
+.fd-g-actions span.in{background:#1a73e8;color:#fff}
+.fd-g-post{margin:10px 12px 0;border-radius:14px;background:#f1f3f4;padding:10px 12px;font-size:12px;color:#3c4043;opacity:0;transition:opacity .4s}
+.fd-g-post.in{opacity:1}
+@media(max-width:900px){.fd-anim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fd-steps{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.fd-anim{grid-template-columns:minmax(0,1fr)}.fd-steps{grid-template-columns:minmax(0,1fr)}.fd-steps li{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.fd-anim *{transition:none!important;animation:none!important}.fd-g-search span{width:auto;border:0}}
+/* §22b Ajustes: pantallas llenas, botones de la ficha en una línea y pasos compactos en celular */
+.fd-g-photos{height:150px}
+.fd-g-actions span{font-size:11px;white-space:nowrap;padding:7px 0}
+.fd-g-more{margin:12px 12px 0;display:grid;gap:7px;opacity:.55}
+.fd-g-more i{display:block;height:9px;border-radius:5px;background:#e3e5e8}.fd-g-more i:nth-child(2){width:70%}.fd-g-more i:nth-child(3){width:85%}
+.fd-web-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 12px 10px}
+.fd-web-photos i{height:62px;border-radius:10px;background:linear-gradient(150deg,#8aa58b,#5f7a62)}
+.fd-web-photos i:nth-child(2){background:linear-gradient(150deg,#d6b48a,#a8825a)}.fd-web-photos i:nth-child(3){background:linear-gradient(150deg,#b9c4c9,#7d8b92)}
+@media(max-width:600px){.fd-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fd-steps li{padding:10px 8px;text-align:center}.fd-steps b{font-size:16px}.fd-steps span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fd-phone{width:min(100%,290px)}}
+.fd-g-actions{grid-template-columns:.85fr 1.25fr 1fr;gap:5px}
+
+@media(prefers-reduced-motion:reduce){.fd-pause{display:none}}
+
+/* §23 Nosotros: historia de Frank más amplia y valores en una columna */
+.frank-home .frank-text{max-width:760px}
+.frank-section .check-list{margin:6px 0 18px}
+/* §24 SEO: título oculto para lectores de pantalla y enlaces relacionados en las guías */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.related{margin-top:28px;padding-top:18px;border-top:1px solid rgba(247,249,251,.14)}
+/* §26 Auditoría final: 404 centrada, pasos del autodiagnóstico a 13 px, firma enlazada */
+.actions-center{justify-content:center}
+.audit-steps li{font-size:13px}
+.byline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fd-caption{display:none}
+@media(max-width:600px){.fd-caption{display:block;grid-column:1/-1;margin:-6px 0 0;color:var(--muted);font-size:15px;line-height:1.5;min-height:3em;text-align:center}.fd-steps li{display:flex;align-items:center;justify-content:center}}
+
+/* §27 Portada: tres servicios en tres columnas iguales */
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.card.web-card{background:var(--deep);color:var(--white);border-color:var(--deep)}
+.web-card p{color:#cfe0ea}.web-card .number{color:var(--yellow)}
+@media(max-width:1000px){.cards-3{grid-template-columns:minmax(0,1fr)}}
+.cards-3 h3{text-wrap:balance}
+.cards-3 .card p{flex:1 1 auto}.cards-3 .card a{margin-top:0}
+
+/* §28 Portada: el autodiagnóstico es la ruta principal del encabezado */
+.hero-paths{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+.hero-path-main .hero-path-q{font-family:"Bricolage Grotesque",Poppins,sans-serif;font-size:21px;font-weight:700;line-height:1.2;color:var(--white);text-wrap:balance;margin-bottom:8px}
+.hero-path-main .hero-path-link{align-self:flex-start;background:var(--yellow);color:var(--night);text-decoration:none;font-size:17px;padding:12px 20px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.hero-path-main:hover .hero-path-link{background:#ffd65c;color:var(--night)}
+.hero-path-main .hero-path-meta{margin-top:4px}
+.hero-path:not(.hero-path-main){justify-content:flex-end}
+@media(max-width:700px){.hero-paths{grid-template-columns:minmax(0,1fr)}}
+.hero-path:not(.hero-path-main):not(.hero-path-alt) .hero-path-link{font-size:17px;white-space:nowrap}
+
+/* §29 Encabezado de la portada: las dos rutas con el mismo formato; calculadora en portada; recordatorio del cálculo */
+@media(min-width:701px){.hero-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero-path-alt .hero-path-link{background:transparent;color:var(--yellow);border:2px solid var(--yellow);white-space:normal}
+.hero-path-alt:hover .hero-path-link{background:rgba(255,201,40,.1);color:var(--yellow)}
+.hero-path-main .hero-path-q{font-size:20px}
+.calc-clients{font-family:"Bricolage Grotesque",Poppins,sans-serif;font-weight:800;font-size:clamp(28px,4vw,40px);color:var(--yellow);margin:2px 0 0;line-height:1.1}
+.recall-card{max-width:820px;margin:0 auto;text-align:center;border:1px solid rgba(255,201,40,.45);border-radius:22px;padding:clamp(24px,4vw,44px);background:rgba(255,201,40,.05)}
+.recall-card .actions{justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
+.meta-note{margin-top:12px;opacity:.9}
+
+/* §30 Web: tarjetas de precio por tipo de página y lista común */
+.price-cards .price-card{display:flex;flex-direction:column}
+.price-cards .price-card p:not(.price):not(.eyebrow):not(.price-meta){flex:1 1 auto}
+.price-cards .price-card .button{margin-top:18px;align-self:flex-start}
+.price-meta{font-size:13px;color:var(--muted);margin:10px 0 0}
+.includes{margin-top:34px;max-width:880px}
+.includes h3{margin-bottom:10px}
+.steps .step .number{white-space:nowrap}
+
+/* §31 Resultado del autodiagnóstico por área */
+.audit-result .res-area{border:1px solid rgba(247,249,251,.16);border-radius:16px;padding:18px 20px;margin:14px 0;background:rgba(247,249,251,.03)}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 6px}
+.res-head strong{font-family:"Bricolage Grotesque",Poppins,sans-serif;font-size:19px}
+.res-badge{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.res-bien .res-badge{background:rgba(36,185,242,.16);color:#7fd6f7}
+.res-mejorable .res-badge{background:rgba(255,201,40,.18);color:var(--yellow)}
+.res-urgente{border-color:rgba(255,122,89,.55)!important}
+.res-urgente .res-badge{background:rgba(255,122,89,.18);color:#ffa58e}
+.res-list{margin:8px 0;padding-left:20px}
+.res-list li{margin:4px 0}
+.res-serv{margin:10px 0 0;font-weight:500}
+.res-serv a{color:var(--blue)}
+.res-estimacion{border-radius:16px;padding:18px 20px;margin:14px 0;background:rgba(255,201,40,.08);border:1px solid rgba(255,201,40,.4)}
+.res-monto{font-family:"Bricolage Grotesque",Poppins,sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);color:var(--yellow);margin:4px 0}
+.req{color:var(--yellow);font-weight:700}
+.form-note{font-size:14px;color:var(--muted);margin:0 0 14px}
+.hero-path-main .hero-path-link{font-size:15px;padding:11px 16px;white-space:normal}
+.hero-path-main .hero-path-q{font-size:19px}
+@media(max-width:380px){.hero-path-main .hero-path-link{white-space:normal}}
+
+/* §32 Ajustes de la auditoría del 24/11/2026 */
+@media(min-width:1200px){.hero-path-main .hero-path-link{white-space:nowrap}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)!important}}
+.service-detail aside{background:rgba(247,249,251,.04);border:1px solid rgba(255,201,40,.35);border-radius:20px;padding:24px;align-self:start}
+.service-detail aside .price{color:var(--yellow)}
+@media(max-width:700px){.audit-panel .audit-line{flex-direction:column;align-items:flex-start;gap:4px}.audit-panel .audit-line span:last-child{text-align:left}}
+.audit-panel .audit-line span:last-child{font-size:14px}
+#audit-app [aria-invalid="true"]{outline:2px solid #ffa58e;outline-offset:2px}

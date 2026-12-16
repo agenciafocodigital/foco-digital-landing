@@ -1,10 +1,43 @@
 [build]
-  command = "unzip -o web-real.zip -d dist && unzip -o web-theme.zip -d dist"
-  publish = "dist"
+  # Sitio estático: no hay nada que compilar. Este comando tiene prioridad sobre el del panel de Netlify.
+  command = "echo Sitio estatico listo"
+  publish = "site"
+
+# URL anteriores → URL nuevas (22/11/2026)
+[[redirects]]
+  from = "/diagnostico/*"
+  to = "/diagnostico-gratuito/"
+  status = 301
+
+[[redirects]]
+  from = "/auditoria/*"
+  to = "/diagnostico-gratuito/"
+  status = 301
+
+[[redirects]]
+  from = "/agencia/*"
+  to = "/sobre-foco-digital/"
+  status = 301
+
+[[redirects]]
+  from = "/inversion/*"
+  to = "/servicios/"
+  status = 301
 
 [[redirects]]
   from = "/aviso-de-privacidad"
   to = "/privacidad/"
+  status = 301
+
+# Páginas de la oferta anterior → oferta nueva (14/12/2026)
+[[redirects]]
+  from = "/servicios/redes-sociales-google/*"
+  to = "/servicios/sitios-web/"
+  status = 301
+
+[[redirects]]
+  from = "/servicios/asistente-whatsapp-ia/*"
+  to = "/servicios/automatizaciones/"
   status = 301
 
 [[redirects]]
@@ -17,3 +50,10 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
