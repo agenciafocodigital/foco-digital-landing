@@ -1,10 +1,11 @@
 /* Calculadora de Estudio Foco Digital: lo que pierdes, cómo evitarlo y siguiente paso.
-   La cuenta se hace en el navegador y no se guarda ni se envía nada.
-   El resultado solo sale del navegador si la persona decide mandarlo por WhatsApp. */
+   La cuenta se hace en el navegador y no se guarda nada en el dispositivo.
+   El resultado se envía a Netlify Forms solo si la persona escribe su WhatsApp y acepta el aviso de privacidad. */
 (() => {
   const mount = document.querySelector('#calc-app');
   if (!mount) return;
 
+  const FORM = 'calculadora-foco-digital';
   const WA = '525618765291';
   const AGENDA = mount.dataset.agenda || '/diagnostico-gratuito/#agendar';
   const SEMANAS_POR_MES = 4.3;
@@ -57,8 +58,21 @@
         <h3 class="calc-step-title">3. Siguiente paso</h3>
         <p>En el diagnóstico personalizado sin costo revisamos tu caso y te decimos qué conviene resolver primero.</p>
         <a class="button yellow" id="calc-agendar" href="${AGENDA}">Agendar mi diagnóstico sin costo</a>
-        <p class="calc-alt"><a id="calc-wa" href="https://wa.me/${WA}" rel="noopener noreferrer" target="_blank">O mándanos tu resultado por WhatsApp</a></p>
-        <p class="calc-note">Tu resultado solo nos llega si tú lo envías por WhatsApp. Lo usamos para responderte, conforme a nuestro <a href="/privacidad/">aviso de privacidad</a>.</p>
+        <form class="calc-form" name="${FORM}" method="POST" novalidate>
+          <input type="hidden" name="form-name" value="${FORM}">
+          <p hidden><label>No completar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label for="calc-whatsapp">O recibe este cálculo y un plan para no perder esos mensajes</label>
+          <input id="calc-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="Tu WhatsApp, 10 dígitos">
+          <label class="calc-consent"><input id="calc-consent" name="privacyConsent" type="checkbox" value="sí">
+            <span>Leí el <a href="/privacidad/">aviso de privacidad</a> y acepto que me envíen mi resultado por WhatsApp.</span></label>
+          <p class="calc-error" id="calc-error" role="alert"></p>
+          <button class="button yellow" type="submit" disabled>Enviarme mi resultado</button>
+        </form>
+        <div class="calc-done" hidden tabindex="-1">
+          <p class="calc-title">Listo. Te escribimos por WhatsApp.</p>
+          <p>Si prefieres no esperar, mándanos tu resultado ahora y lo revisamos contigo.</p>
+          <a class="button yellow" id="calc-wa" href="#" rel="noopener noreferrer" target="_blank">Abrir WhatsApp</a>
+        </div>
       </div>
     </div>`;
 
@@ -67,6 +81,11 @@
     mensajes: $('#calc-mensajes'), tarde: $('#calc-tarde'), compran: $('#calc-compran'),
     ticket: $('#calc-ticket'), horas: $('#calc-horas'),
   };
+  const form = $('.calc-form');
+  const phone = $('#calc-whatsapp');
+  const consent = $('#calc-consent');
+  const submit = form.querySelector('button[type="submit"]');
+  const error = $('#calc-error');
   let ultimo = null;
   let iniciada = false;
 
@@ -104,9 +123,7 @@
       ? sugeridos.map(tarjeta).join('')
       : '<p>Con estos números no vemos pérdidas. Si aun así algo te frena, platiquemos en el diagnóstico.</p>';
 
-    const texto = `Hola, usé la calculadora del Estudio Foco Digital. Recibo ${mensajes} mensajes a la semana; calculé ${money.format(mes)} al mes que se me podrían ir y ${horasMes} horas al mes de trabajo repetido. Quiero agendar mi diagnóstico.`;
-    $('#calc-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
-    ultimo = { mes, horasMes };
+    ultimo = { mensajes, tarde, compran, ticket, horas, perdidos, ventas, mes, horasMes };
   }
 
   Object.values(inputs).forEach((el) => el.addEventListener('input', () => {
@@ -121,6 +138,48 @@
     evento('calculadora_fin');
   });
   $('#calc-agendar').addEventListener('click', () => evento('clic_agendar'));
+
+  const telefono = () => phone.value.replace(/\D/g, '');
+  const validar = () => { submit.disabled = !(consent.checked && telefono().length === 10); };
+  phone.addEventListener('input', () => { error.textContent = ''; validar(); });
+  consent.addEventListener('change', validar);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (telefono().length !== 10) { error.textContent = 'Escribe tu WhatsApp a 10 dígitos.'; phone.focus(); return; }
+    if (!consent.checked) { error.textContent = 'Para enviarte el resultado necesitamos que aceptes el aviso de privacidad.'; consent.focus(); return; }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    const body = new URLSearchParams({
+      'form-name': FORM,
+      'bot-field': form.querySelector('[name="bot-field"]').value,
+      mensajes_semana: ultimo.mensajes,
+      tarde_de_10: ultimo.tarde,
+      compran_de_10: ultimo.compran,
+      ticket_promedio: ultimo.ticket,
+      horas_semana: ultimo.horas,
+      mensajes_perdidos_mes: ultimo.perdidos,
+      estimacion_mes: ultimo.mes,
+      horas_perdidas_mes: ultimo.horasMes,
+      whatsapp: telefono(),
+      privacyConsent: 'sí',
+    });
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+      if (!res.ok) throw new Error(String(res.status));
+      evento('calculadora_envio');
+      const texto = `Hola, usé la calculadora del Estudio Foco Digital. Recibo ${ultimo.mensajes} mensajes a la semana; calculé ${money.format(ultimo.mes)} al mes que se me podrían ir y ${ultimo.horasMes} horas al mes de trabajo repetido. Quiero revisar cómo evitarlo.`;
+      $('#calc-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
+      form.hidden = true;
+      const done = $('.calc-done');
+      done.hidden = false;
+      done.focus();
+    } catch (e) {
+      error.textContent = 'No pudimos enviar tu resultado. Inténtalo de nuevo o escríbenos por WhatsApp al 56 1876 5291.';
+      submit.textContent = 'Enviarme mi resultado';
+      validar();
+    }
+  });
 
   calcular();
 })();

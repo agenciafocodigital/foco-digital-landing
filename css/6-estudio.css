@@ -1,40 +1,9 @@
-/* Web de Estudio Foco Digital v1 (14/12/2026)
-   Se conserva el diseño actual y se le quita lo decorativo: sin sombras, degradados,
-   brillos, anillos ni tarjetas que flotan. Azul noche dominante; amarillo solo en la
-   acción principal y en el dato importante. */
+/* Web de Estudio Foco Digital v1: solo los componentes nuevos que pide el plan aprobado
+   (escalera de servicios, precios, sistemas, pasos y calculadora en tres pasos).
+   No modifica el diseño aprobado el 24/11: sin reglas globales sobre cabecera, botones,
+   esquinas, sombras ni animaciones. */
 
-/* 1. Fuera efectos decorativos */
-*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
-.hero::before, .hero::after, .page-hero::before, .page-hero::after,
-.hero-image::before, .hero-image::after, .card::before, .audit-panel::after,
-.cta-band::after, .demo-node::after, .floating-facts span::before { content: none !important; display: none !important; }
-.section, .section:nth-of-type(odd), .cta-band, .audit-panel, .automation-stage { background-image: none !important; }
-.audit-panel { background: transparent !important; }
-.site-header, .site-header.is-scrolled, .card, .floating-facts span { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-.site-header, .site-header.is-scrolled { background: var(--night) !important; }
-.card, .card.dark-card { background: transparent !important; border-radius: 0 !important; min-height: 0 !important; }
-.card:hover, .button:hover, .social-button:hover { transform: none !important; }
-.visual-image, .hero-image .visual-image, .frank-photo .frank-img { border-radius: 0 !important; border: 0 !important; }
-.motion-ready .reveal, .fd-reveal { opacity: 1 !important; transform: none !important; }
-
-/* 2. Botones: el amarillo es solo para la acción principal */
-.button { border-radius: 0 !important; }
-.button.dark, .section .button.dark, .button.dark-outline {
-  background: transparent !important; color: var(--white) !important;
-  border: 1px solid var(--white) !important;
-}
-.button.dark:hover, .button.dark-outline:hover { background: var(--white) !important; color: var(--night) !important; }
-.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
-.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-
-/* 3. Nombre en texto (hasta que llegue el logo nuevo con "Estudio") */
-.brand-text { display: inline-flex; flex-direction: column; line-height: 1; text-decoration: none; color: var(--white); min-height: 44px; justify-content: center; }
-.brand-small { font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
-.brand-name { font-family: "Bricolage Grotesque", Poppins, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-.footer-brand { font-family: "Bricolage Grotesque", Poppins, sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 12px; }
-.footer-brand .brand-small { display: block; margin-bottom: 6px; }
-
-/* 4. Escalera de servicios */
+/* Escalera de servicios */
 .ladder { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 .ladder-step { padding: 32px 28px 36px 0; border-bottom: 1px solid var(--line); }
 .ladder-step + .ladder-step { padding-left: 28px; border-left: 1px solid var(--line); }
@@ -46,7 +15,7 @@
   .ladder-step, .ladder-step + .ladder-step { padding: 28px 0; border-left: 0; }
 }
 
-/* 5. Precios, sistemas y pasos */
+/* Precios, sistemas y pasos */
 .price-box { border-top: 1px solid var(--white); padding-top: 24px; }
 .price-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .systems { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-bottom: 28px; }
@@ -55,49 +24,17 @@
 @media (max-width: 760px) { .systems { grid-template-columns: 1fr; } .system, .system + .system { padding: 26px 0; border-left: 0; } }
 .plain-steps { padding-left: 22px; margin: 22px 0 28px; }
 .plain-steps li { margin-bottom: 12px; }
-.pendiente { color: var(--yellow) !important; font-weight: 500; font-size: .92em; }
+.pendiente { color: var(--yellow); font-weight: 500; font-size: .92em; }
 
-/* 6. Calculadora en tres pasos */
-.calc-shell { border: 1px solid var(--line); border-radius: 0; padding: clamp(22px, 3vw, 36px); background: transparent; }
-.calc-step-title { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin: 0 0 20px; }
+/* Calculadora en tres pasos */
+.calc-step-title { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 20px; }
 .calc-solution .calc-step-title { margin-top: 30px; }
-.calc-result { background: var(--white); color: var(--night); padding: 24px; border-radius: 0; margin: 8px 0 20px; }
-.calc-result p { color: var(--night) !important; }
 .calc-label { font-size: 14px; }
-.calc-amount { color: var(--night) !important; }
-.calc-hours { font-size: 18px; font-weight: 600; margin: 0 0 10px !important; }
-.calc-detail { font-size: 13px !important; line-height: 1.6; }
+.calc-hours { font-size: 18px; font-weight: 600; margin: 0 0 10px; }
+.calc-detail { font-size: 13px; line-height: 1.6; }
 .calc-field input[type="number"] { width: 100%; min-height: 48px; font-size: 16px; }
 .calc-service { border-top: 1px solid var(--line); padding: 18px 0; }
-.calc-service-name { font-weight: 600; color: var(--white) !important; margin: 0 0 6px; }
+.calc-service-name { font-weight: 600; margin: 0 0 6px; }
 .calc-price { font-weight: 500; }
 .calc-alt { margin: 14px 0 0; }
 .calc-solution:focus { outline: none; }
-#calc-app :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-
-/* 7. Navegación */
-.site-header nav .nav-cta { min-height: 44px; padding: 10px 18px; }
-@media (max-width: 760px) { .actions .button { width: 100%; } }
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
-
-/* 8. Retícula limpia: esquinas rectas y etiquetas como texto */
-.audit-panel, .card, .calc-shell, .footer-actions, .footer-actions a, .social-button, .steps .step, details, input, select, textarea { border-radius: 0 !important; }
-body .eyebrow, body .hero .eyebrow, body .page-hero .eyebrow, body .section-heading .eyebrow, body .wrap > .eyebrow {
-  border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important;
-  letter-spacing: .14em; text-transform: uppercase; font-size: 12px !important;
-}
-
-/* 9. Menos amarillo: solo la acción principal y el dato importante */
-.hero h1 em, .heading-accent { color: var(--white) !important; }
-.cta-alt a, .section .cta-alt a { color: var(--blue) !important; }
-.calc-field output { color: var(--white) !important; }
-.calc-field input[type="range"] { accent-color: var(--blue) !important; }
-.footer-actions a:first-child { background: transparent !important; color: inherit !important; }
-.footer-actions a:first-child strong, .footer-actions a:first-child span { color: inherit !important; }
-.pendiente { color: var(--white) !important; border: 1px dashed var(--muted); padding: 2px 6px; font-weight: 400; }
-.notice, .privacy-callout { border-radius: 0 !important; }
-.steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
-.brand-small { color: var(--white) !important; opacity: .85; font-size: 12px !important; }
-#contact-form, .contact-form, form.contact-form, .form-card { border-radius: 0 !important; }
-.filter-row button { border-radius: 0 !important; }
-.privacy-callout { border-left-color: var(--blue) !important; }
