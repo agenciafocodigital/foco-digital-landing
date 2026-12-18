@@ -92,7 +92,7 @@ M = M.replace(g, '''<div class="cards" id="home-articles"><article class="card b
 M = re.sub(r'<section class="cta-band">.*?</section>',
            f'<section class="cta-band"><div>{CTA_H2}<p>Calcula en un minuto lo que se te va cada mes y, si quieres, agenda tu diagnóstico personalizado sin costo.</p></div><a class="button yellow" href="/#calculadora">Calcular cuánto pierdo</a><p class="cta-alt">¿Prefieres platicar? <a href="{WA}" rel="noopener noreferrer" target="_blank">Escríbenos por WhatsApp</a></p></section>', M, flags=re.S)
 M = re.sub(r'<form data-netlify="true" hidden="" method="POST" name="calculadora-foco-digital".*?</form>',
-           '<form data-netlify="true" hidden="" method="POST" name="calculadora-foco-digital" netlify-honeypot="bot-field"><input name="mensajes_semana"/><input name="tarde_de_10"/><input name="compran_de_10"/><input name="ticket_promedio"/><input name="horas_semana"/><input name="mensajes_perdidos_mes"/><input name="estimacion_mes"/><input name="horas_perdidas_mes"/><input name="whatsapp"/><input name="privacyConsent"/><input name="bot-field"/></form>', M, flags=re.S)
+           '<form data-netlify="true" hidden="" method="POST" name="calculadora-foco-digital" netlify-honeypot="bot-field"><input name="mensajes_semana"/><input name="tarde_de_10"/><input name="compran_de_10"/><input name="ticket_promedio"/><input name="horas_semana"/><input name="valor_hora"/><input name="mensajes_perdidos_mes"/><input name="estimacion_mes"/><input name="horas_perdidas_mes"/><input name="dinero_horas_mes"/><input name="whatsapp"/><input name="privacyConsent"/><input name="bot-field"/></form>', M, flags=re.S)
 M = estudio(M)
 
 

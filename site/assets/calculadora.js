@@ -13,18 +13,18 @@
   const num = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 });
   const evento = (nombre) => { if (typeof window.gtag === 'function') window.gtag('event', nombre, { ubicacion: location.pathname }); };
 
-  // Servicios que sugiere el paso 2. Los precios salen del Catálogo v7.0 (pendiente).
+  // Servicios que sugiere el paso 2. Precios del Catálogo v7.0, en pesos mexicanos más IVA.
   const SERVICIOS = {
     atencion: {
       nombre: 'Atención a clientes',
       texto: 'Responde al momento, también fuera de horario, las preguntas que se repiten, y te pasa la conversación cuando hace falta una persona.',
-      precio: '[Precio desde: por confirmar con el catálogo v7.0]',
+      precio: 'Desde $8,300 más IVA, con 60 días de soporte y ajustes incluidos. Después, $1,500 al mes.',
       url: '/servicios/automatizaciones/#atencion',
     },
     citas: {
       nombre: 'Citas con recordatorio',
       texto: 'Tus clientes eligen su horario y reciben un recordatorio, sin que tú agendes a mano.',
-      precio: '[Precio desde: por confirmar con el catálogo v7.0]',
+      precio: 'Desde $10,900 más IVA, con 60 días de soporte y ajustes incluidos. Después, $1,500 al mes.',
       url: '/servicios/automatizaciones/#citas',
     },
   };
@@ -44,9 +44,14 @@
         <input id="calc-ticket" name="calc-ticket" type="number" inputmode="numeric" min="0" step="50" value="500">
       </div>
       ${range('calc-horas', 'Horas a la semana contestando lo mismo o agendando a mano', 0, 40, 1, 5, ' h')}
+      <div class="calc-field">
+        <label for="calc-valorhora"><span>¿Cuánto vale una hora de tu trabajo? (pesos)</span></label>
+        <input id="calc-valorhora" name="calc-valorhora" type="number" inputmode="numeric" min="0" step="10" value="200">
+      </div>
       <div class="calc-result" aria-live="polite">
         <p class="calc-label" id="calc-label">Ejemplo con números de muestra. Pon los tuyos: cada mes se te podrían ir</p>
         <p class="calc-amount" id="calc-mes">$0</p>
+        <p class="calc-parts" id="calc-partes"></p>
         <p class="calc-hours" id="calc-horas-mes">0 horas</p>
         <p class="calc-detail" id="calc-cuenta"></p>
         <p class="calc-note">Estimación orientativa con tus datos.</p>
@@ -79,7 +84,7 @@
   const $ = (sel) => mount.querySelector(sel);
   const inputs = {
     mensajes: $('#calc-mensajes'), tarde: $('#calc-tarde'), compran: $('#calc-compran'),
-    ticket: $('#calc-ticket'), horas: $('#calc-horas'),
+    ticket: $('#calc-ticket'), horas: $('#calc-horas'), valorhora: $('#calc-valorhora'),
   };
   const form = $('.calc-form');
   const phone = $('#calc-whatsapp');
@@ -100,30 +105,38 @@
     const compran = Number(inputs.compran.value) || 0;
     const ticket = Math.max(0, Number(inputs.ticket.value) || 0);
     const horas = Number(inputs.horas.value) || 0;
+    const valorHora = Math.max(0, Number(inputs.valorhora.value) || 0);
     const perdidos = Math.round(mensajes * SEMANAS_POR_MES * tarde / 10);
     const ventas = Math.round(perdidos * compran / 10);
-    const mes = ventas * ticket;
+    const dineroMensajes = ventas * ticket;
     const horasMes = Math.round(horas * SEMANAS_POR_MES);
+    const dineroHoras = horasMes * valorHora;
+    const mes = dineroMensajes + dineroHoras;
     $('#calc-mensajes-out').value = mensajes;
     $('#calc-tarde-out').value = tarde;
     $('#calc-compran-out').value = compran;
     $('#calc-horas-out').value = `${horas} h`;
     $('#calc-mes').textContent = money.format(mes);
-    $('#calc-horas-mes').textContent = `y ${num.format(horasMes)} ${horasMes === 1 ? 'hora' : 'horas'} de trabajo repetido`;
+    const partes = [];
+    if (dineroMensajes > 0) partes.push(`${money.format(dineroMensajes)} en ventas que no se concretan por mensajes sin contestar a tiempo`);
+    if (dineroHoras > 0) partes.push(`${money.format(dineroHoras)} por ${num.format(horasMes)} ${horasMes === 1 ? 'hora' : 'horas'} de trabajo repetido, a ${money.format(valorHora)} la hora`);
+    $('#calc-partes').textContent = partes.length ? `Son ${partes.join(' y ')}.` : '';
+    $('#calc-horas-mes').textContent = `Tiempo perdido: ${num.format(horasMes)} ${horasMes === 1 ? 'hora' : 'horas'} al mes`;
     $('#calc-cuenta').textContent =
-      `La cuenta: ${num.format(perdidos)} mensajes al mes sin respuesta a tiempo × ${compran} de cada 10 compran = ${num.format(ventas)} ${ventas === 1 ? 'venta' : 'ventas'} × ${money.format(ticket)} = ${money.format(mes)}. ` +
-      `Horas: ${horas} a la semana × 4.3 semanas = ${num.format(horasMes)} al mes.`;
+      `La cuenta: ${num.format(perdidos)} mensajes al mes sin respuesta a tiempo × ${compran} de cada 10 compran = ${num.format(ventas)} ${ventas === 1 ? 'venta' : 'ventas'} × ${money.format(ticket)} = ${money.format(dineroMensajes)}. ` +
+      `Tiempo: ${horas} horas a la semana × 4.3 semanas = ${num.format(horasMes)} horas al mes × ${money.format(valorHora)} = ${money.format(dineroHoras)}.`;
 
-    // Paso 2: solo con las 5 respuestas. Dinero perdido (preguntas 1 a 4): atención a clientes.
-    // Horas de trabajo repetido (pregunta 5): citas con recordatorio. Si hay ambas, se muestran las dos.
+    // Paso 2: se sugiere primero el servicio que ataca la mayor parte del dinero que se pierde.
+    // Mensajes sin contestar: atención a clientes. Horas de trabajo repetido (agendar a mano): citas con recordatorio.
     const sugeridos = [];
-    if (mes > 0) sugeridos.push(SERVICIOS.atencion);
-    if (horasMes > 0) sugeridos.push(SERVICIOS.citas);
+    if (dineroMensajes > 0) sugeridos.push({ s: SERVICIOS.atencion, v: dineroMensajes });
+    if (dineroHoras > 0) sugeridos.push({ s: SERVICIOS.citas, v: dineroHoras });
+    sugeridos.sort((x, y) => y.v - x.v);
     $('#calc-servicios').innerHTML = sugeridos.length
-      ? sugeridos.map(tarjeta).join('')
+      ? sugeridos.map((x) => tarjeta(x.s)).join('')
       : '<p>Con estos números no vemos pérdidas. Si aun así algo te frena, platiquemos en el diagnóstico.</p>';
 
-    ultimo = { mensajes, tarde, compran, ticket, horas, perdidos, ventas, mes, horasMes };
+    ultimo = { mensajes, tarde, compran, ticket, horas, valorHora, perdidos, ventas, dineroMensajes, dineroHoras, mes, horasMes };
   }
 
   Object.values(inputs).forEach((el) => el.addEventListener('input', () => {
@@ -158,17 +171,18 @@
       compran_de_10: ultimo.compran,
       ticket_promedio: ultimo.ticket,
       horas_semana: ultimo.horas,
+      valor_hora: ultimo.valorHora,
       mensajes_perdidos_mes: ultimo.perdidos,
       estimacion_mes: ultimo.mes,
       horas_perdidas_mes: ultimo.horasMes,
+      dinero_horas_mes: ultimo.dineroHoras,
       whatsapp: telefono(),
       privacyConsent: 'sí',
     });
     try {
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
       if (!res.ok) throw new Error(String(res.status));
-      evento('calculadora_envio');
-      const texto = `Hola, usé la calculadora del Estudio Foco Digital. Recibo ${ultimo.mensajes} mensajes a la semana; calculé ${money.format(ultimo.mes)} al mes que se me podrían ir y ${ultimo.horasMes} horas al mes de trabajo repetido. Quiero revisar cómo evitarlo.`;
+      const texto = `Hola, usé la calculadora del Estudio Foco Digital. Recibo ${ultimo.mensajes} mensajes a la semana; calculé ${money.format(ultimo.mes)} al mes que se me podrían ir (${money.format(ultimo.dineroMensajes)} en ventas y ${ultimo.horasMes} horas de trabajo repetido, unos ${money.format(ultimo.dineroHoras)}). Quiero revisar cómo evitarlo.`;
       $('#calc-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
       form.hidden = true;
       const done = $('.calc-done');

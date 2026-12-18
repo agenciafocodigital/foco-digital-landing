@@ -24,7 +24,9 @@
 @media (max-width: 760px) { .systems { grid-template-columns: 1fr; } .system, .system + .system { padding: 26px 0; border-left: 0; } }
 .plain-steps { padding-left: 22px; margin: 22px 0 28px; }
 .plain-steps li { margin-bottom: 12px; }
-.pendiente { color: var(--yellow); font-weight: 500; font-size: .92em; }
+.pendiente { color: var(--white); font-weight: 500; font-size: .92em; }
+.precio-desde { font-weight: 600; }
+.yellow-card .pendiente, .yellow-card .precio-desde { color: var(--night); }
 
 /* Calculadora en tres pasos */
 .calc-step-title { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 20px; }
@@ -33,6 +35,9 @@
 .calc-hours { font-size: 18px; font-weight: 600; margin: 0 0 10px; }
 .calc-detail { font-size: 13px; line-height: 1.6; }
 .calc-field input[type="number"] { width: 100%; min-height: 48px; font-size: 16px; }
+.calc-field input[type="range"] { min-height: 44px; }
+.calc-parts { font-size: 15px; margin: 0 0 10px; }
+.systems + .small-text, .ladder + .small-text { margin-top: 16px; }
 .calc-service { border-top: 1px solid var(--line); padding: 18px 0; }
 .calc-service-name { font-weight: 600; margin: 0 0 6px; }
 .calc-price { font-weight: 500; }
